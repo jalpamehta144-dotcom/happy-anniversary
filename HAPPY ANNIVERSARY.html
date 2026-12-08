@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Happy 19th Wedding Anniversary, Mom & Dad! ❤️</title>
+
+  <!-- Google Fonts for Distinct 5-Page Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =====================================================================
+       BASE VARIABLES & DISTINCT PAGE FONT FAMILIES
+       ===================================================================== */
+    :root {
+      --ivory: #fdf8f2;
+      --ivory-warm: #f9efe3;
+      --rose-gold: #c9887a;
+      --rose-gold-light: #e8b8ad;
+      --crimson: #b92b3a;
+      --crimson-deep: #861824;
+      --royal-gold: #d4a441;
+      --royal-gold-bright: #f5d27a;
+      --ink-dark: #3d2426;
+      --ink-soft: #684649;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 25%, #fffaf4 0%, #f8eae0 55%, #efd6cc 100%);
+      color: var(--ink-dark);
+      user-select: none;
+    }
+
+    /* Distinct Page Font Classes */
+    .font-page-1 { font-family: 'Times New Roman', Times, Georgia, serif; }
+    .font-page-2-script { font-family: 'Great Vibes', cursive; }
+    .font-page-2-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-page-3-display { font-family: 'Cormorant Garamond', serif; }
+    .font-page-3-body { font-family: 'Montserrat', sans-serif; }
+    .font-page-4-serif { font-family: 'Lora', serif; }
+    .font-page-5-serif { font-family: 'Lora', serif; }
+    .font-page-5-ui { font-family: 'Quicksand', sans-serif; }
+
+    /* =====================================================================
+       AMBIENT & CONFETTI CANVASES
+       ===================================================================== */
+    #ambientCanvas, #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #ambientCanvas { z-index: 2; }
+    #confettiCanvas { z-index: 70; }
+
+    /* =====================================================================
+       LUXURY SURFACES & GOLD SHIMMER
+       ===================================================================== */
+    .royal-card {
+      background: linear-gradient(155deg, rgba(255, 253, 249, 0.95) 0%, rgba(253, 243, 235, 0.92) 100%);
+      border: 1.5px solid rgba(212, 164, 65, 0.65);
+      box-shadow:
+        0 20px 50px rgba(20, 28, 56, 0.28),
+        0 4px 16px rgba(212, 164, 65, 0.22),
+        inset 0 0 0 5px rgba(255, 255, 255, 0.7),
+        inset 0 0 0 6.5px rgba(212, 164, 65, 0.35);
+      backdrop-filter: blur(10px);
+    }
+
+    .gold-shimmer-text {
+      background: linear-gradient(110deg, #9a6b1b 10%, #d4a441 35%, #f5d27a 50%, #b92b3a 75%, #9a6b1b 92%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldShine 5.5s linear infinite;
+    }
+    @keyframes goldShine {
+      to { background-position: 220% center; }
+    }
+
+    /* =====================================================================
+       PAGE CONTAINER & VISIBILITY
+       ===================================================================== */
+    .page-section {
+      display: none;
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      width: 100%;
+      padding: 4.5rem 1rem 5.5rem;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .page-section.active {
+      display: flex;
+      animation: pageRevealFade 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Page 1: Radiant Rose-Gold & Blush-Pink Celebration Theme */
+    #page1 {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 245, 224, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 84% 78%, rgba(212, 164, 65, 0.32) 0%, transparent 50%),
+        linear-gradient(145deg, #fff5ee 0%, #fce0d8 42%, #f4c2b8 78%, #e8a499 100%);
+    }
+
+    /* Page 2: Rich Royal Navy Blue & Majestic Gold Backdrop */
+    #page2 {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(245, 210, 122, 0.34) 0%, rgba(212, 164, 65, 0.12) 40%, transparent 72%),
+        radial-gradient(circle at 15% 85%, rgba(212, 164, 65, 0.24) 0%, transparent 45%),
+        linear-gradient(155deg, #07122e 0%, #0e2152 50%, #162c66 85%, #1f397a 100%);
+    }
+
+    /* Floating Hearts, Bubbles & Diamonds Layer for Page 1 & Page 2 */
+    .celebration-floats {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 3;
+    }
+    .float-motif {
+      position: absolute;
+      bottom: -40px;
+      animation: riseAndPop var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
+      opacity: 0;
+    }
+    .float-bubble {
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(244, 182, 174, 0.32));
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 0 12px rgba(245, 210, 122, 0.35);
+    }
+    .float-diamond {
+      width: 12px;
+      height: 12px;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, #fff3c4, #e5b449);
+      box-shadow: 0 0 10px rgba(245, 210, 122, 0.7);
+    }
+    @keyframes riseAndPop {
+      0% { transform: translateY(0) translateX(0) scale(0.6); opacity: 0; }
+      18% { opacity: 0.9; }
+      55% { transform: translateY(-48vh) translateX(var(--sway, 14px)) scale(1.05); opacity: 0.92; }
+      88% { transform: translateY(-82vh) translateX(calc(var(--sway, 14px) * -0.7)) scale(1.25); opacity: 0.55; }
+      100% { transform: translateY(-95vh) translateX(0) scale(1.45); opacity: 0; }
+    }
+
+    @keyframes pageRevealFade {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* =====================================================================
+       CUSTOM PAGE TRANSITION OVERLAYS
+       ===================================================================== */
+    #transitionLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* 1. Giant Expanding Heart Zoom (Page 1 -> Page 2) */
+    .heart-zoom-svg {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 120px;
+      height: 120px;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+    }
+    .heart-zoom-active {
+      animation: giantHeartZoom 1.15s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    }
+    @keyframes giantHeartZoom {
+      0% { transform: translate(-50%, -50%) scale(0.05); opacity: 0.95; }
+      55% { transform: translate(-50%, -50%) scale(24); opacity: 1; }
+      75% { transform: translate(-50%, -50%) scale(28); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(32); opacity: 0; }
+    }
+
+    /* 2. Silk Curtain Wipe (Page 2 -> Page 3) */
+    .silk-curtain-left, .silk-curtain-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 52%;
+      background: linear-gradient(135deg, #861824 0%, #b92b3a 48%, #d4a441 100%);
+      box-shadow: 0 0 40px rgba(0,0,0,0.35);
+      transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .silk-curtain-left { left: 0; transform: translateX(-105%); border-right: 3px solid #f5d27a; }
+    .silk-curtain-right { right: 0; transform: translateX(105%); border-left: 3px solid #f5d27a; }
+    .curtain-closed .silk-curtain-left,
+    .curtain-closed .silk-curtain-right {
+      transform: translateX(0%);
+    }
+
+    /* 3. Golden Starlight Flash (Page 3 -> Page 4) */
+    .starlight-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, #ffffff 0%, #fff2c6 35%, #e5b756 75%, rgba(212, 164, 65, 0) 100%);
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    .starlight-active {
+      animation: starlightFlashAnim 1.05s ease-in-out forwards;
+    }
+    @keyframes starlightFlashAnim {
+      0% { opacity: 0; transform: scale(0.5); }
+      48% { opacity: 1; transform: scale(1.35); }
+      100% { opacity: 0; transform: scale(1.8); }
+    }
+
+    /* 4. Rose-Gold Dissolve (Page 4 -> Page 5) */
+    .rosegold-dissolve {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #f6d5cb 0%, #e5a99c 50%, #d4a441 100%);
+      opacity: 0;
+    }
+    .rosegold-active {
+      animation: roseGoldDissolveAnim 1.05s ease-in-out forwards;
+    }
+    @keyframes roseGoldDissolveAnim {
+      0% { opacity: 0; }
+      45% { opacity: 0.97; }
+      100% { opacity: 0; }
+    }
+
+    /* =====================================================================
+       PAGE 1: SPEECH BUBBLES & FLOATING MILESTONE NOTES
+       ===================================================================== */
+    .floating-note {
+      animation: gentleBob 4.2s ease-in-out infinite;
+    }
+    .floating-note:nth-child(2) { animation-delay: 0.9s; }
+    .floating-note:nth-child(3) { animation-delay: 1.8s; }
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-7px) rotate(1.2deg); }
+    }
+
+    .choose-me-bubble {
+      animation: bubblePulse 2.2s ease-in-out infinite;
+    }
+    @keyframes bubblePulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-5px) scale(1.04); }
+    }
+
+    .cry-bounce {
+      animation: cryPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes cryPop {
+      0% { opacity: 0; transform: scale(0.4) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* =====================================================================
+       PAGE 2: GIFT BOX, BALLOONS & ANNIVERSARY CAKE ANIMATIONS
+       ===================================================================== */
+    .gift-stage {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .gift-box-wrapper {
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .gift-stage:hover .gift-box-wrapper {
+      transform: translateY(-6px) scale(1.03);
+    }
+    .gift-lid {
+      transform-origin: 50% 85%;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+    }
+    .gift-wobble .gift-lid {
+      animation: lidTease 2.4s ease-in-out infinite;
+    }
+    @keyframes lidTease {
+      0%, 70%, 100% { transform: rotate(0deg) translateY(0); }
+      78% { transform: rotate(-4deg) translateY(-7px); }
+      86% { transform: rotate(4deg) translateY(-9px); }
+      93% { transform: rotate(-2deg) translateY(-4px); }
+    }
+    .gift-opened .gift-lid {
+      animation: none !important;
+      transform: translateY(-115px) rotate(-24deg) scale(0.92);
+      opacity: 0;
+    }
+    .gift-light-rays {
+      opacity: 0;
+      transform: scale(0.4);
+      transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gift-opened .gift-light-rays {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+
+    .mini-polaroid-burst {
+      opacity: 0;
+      transform: translateY(30px) scale(0.3) rotate(0deg);
+      transition: all 0.95s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+    .gift-opened .mini-polaroid-burst {
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .gift-opened .mini-polaroid-burst:hover {
+      z-index: 35;
+      filter: brightness(1.04);
+    }
+    .gift-opened .mini-polaroid-burst.p1 {
+      opacity: 1;
+      transform: translate(-96px, -104px) scale(1.04) rotate(-14deg);
+    }
+    .gift-opened .mini-polaroid-burst.p2 {
+      opacity: 1;
+      transform: translate(0px, -132px) scale(1.1) rotate(2deg);
+    }
+    .gift-opened .mini-polaroid-burst.p3 {
+      opacity: 1;
+      transform: translate(96px, -102px) scale(1.04) rotate(13deg);
+    }
+
+    .balloon-bunch {
+      animation: balloonFloat 7s ease-in-out infinite alternate;
+    }
+    .balloon-bunch-right {
+      animation: balloonFloatRight 8s ease-in-out infinite alternate;
+    }
+    @keyframes balloonFloat {
+      0% { transform: translateY(8px) rotate(-2deg); }
+      100% { transform: translateY(-18px) rotate(2.5deg); }
+    }
+    @keyframes balloonFloatRight {
+      0% { transform: translateY(12px) rotate(2deg); }
+      100% { transform: translateY(-16px) rotate(-2.5deg); }
+    }
+
+    .candle-flame {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: flameFlicker 1.2s ease-in-out infinite alternate;
+    }
+    @keyframes flameFlicker {
+      0% { transform: scale(0.92) rotate(-3deg); opacity: 0.9; }
+      50% { transform: scale(1.06) rotate(2deg); opacity: 1; }
+      100% { transform: scale(0.96) rotate(-1deg); opacity: 0.95; }
+    }
+    .cake-sparkle {
+      animation: bulbTwinkle 2.2s ease-in-out infinite alternate;
+    }
+    .cake-floating-heart {
+      animation: driftCakeHeart 5.5s ease-in-out infinite;
+    }
+    @keyframes driftCakeHeart {
+      0% { transform: translateY(0) scale(0.85); opacity: 0.9; }
+      50% { transform: translateY(-22px) translateX(6px) scale(1.05); opacity: 1; }
+      100% { transform: translateY(-44px) translateX(-4px) scale(0.75); opacity: 0; }
+    }
+
+    /* =====================================================================
+       PAGE 4: FAIRY-LIGHT TWINE & CLOTHESPIN POLAROIDS
+       ===================================================================== */
+    .fairy-bulb {
+      animation: bulbTwinkle 2.4s ease-in-out infinite alternate;
+    }
+    .fairy-bulb:nth-child(2n) { animation-delay: 0.8s; }
+    .fairy-bulb:nth-child(3n) { animation-delay: 1.5s; }
+    @keyframes bulbTwinkle {
+      0% { opacity: 0.65; filter: drop-shadow(0 0 3px #ffd666); }
+      100% { opacity: 1; filter: drop-shadow(0 0 10px #ffe58f); }
+    }
+
+    .polaroid-pin-card {
+      transform-origin: top center;
+      animation: gentleSway 5.5s ease-in-out infinite;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+    }
+    .polaroid-pin-card:nth-child(even) {
+      animation-delay: -2.4s;
+    }
+    .polaroid-pin-card:hover {
+      animation-play-state: paused;
+      transform: translateY(-6px) scale(1.03) rotate(0deg) !important;
+      box-shadow: 0 20px 35px rgba(134, 24, 36, 0.22);
+    }
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-1.6deg); }
+      50% { transform: rotate(1.6deg); }
+    }
+
+    /* =====================================================================
+       PAGE 5: TEDDY BEAR HUG & CORKED WISH BOTTLE
+       ===================================================================== */
+    .teddy-container {
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .teddy-arm-left, .teddy-arm-right {
+      transform-box: fill-box;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .teddy-arm-left { transform-origin: 80% 25%; }
+    .teddy-arm-right { transform-origin: 20% 25%; }
+    .teddy-heart-glow {
+      animation: heartPulse 2.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(225, 45, 68, 0.45)); }
+      50% { transform: scale(1.08); filter: drop-shadow(0 0 14px rgba(245, 210, 122, 0.85)); }
+    }
+    .teddy-hugging {
+      transform: scale(1.08) translateY(-4px);
+    }
+    .teddy-hugging .teddy-arm-left {
+      transform: rotate(36deg) translate(8px, -6px);
+    }
+    .teddy-hugging .teddy-arm-right {
+      transform: rotate(-36deg) translate(-8px, -6px);
+    }
+
+    .bottle-container {
+      cursor: pointer;
+      transition: transform 0.4s ease;
+    }
+    .bottle-container:hover {
+      transform: translateY(-5px);
+    }
+    .bottle-cork {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+    }
+    .bottle-uncorked .bottle-cork {
+      transform: translate(24px, -38px) rotate(42deg);
+      opacity: 0;
+    }
+    .bottle-sparkle {
+      animation: bulbTwinkle 2s ease-in-out infinite alternate;
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Falling Snow, Twinkling Gold Sparkles & Floating Hearts Canvas -->
+  <canvas id="ambientCanvas"></canvas>
+
+  <!-- Click/Tap & Celebration Confetti + Hearts Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Custom Page Transition Overlays -->
+  <div id="transitionLayer" aria-hidden="true">
+    <!-- 1. Giant Expanding Heart Zoom (Page 1 -> Page 2) -->
+    <svg id="heartZoomSvg" class="heart-zoom-svg" viewBox="0 0 100 100">
+      <path d="M50 88 C50 88 10 60 10 32 C10 18 21 8 34 8 C42 8 47 12 50 18 C53 12 58 8 66 8 C79 8 90 18 90 32 C90 60 50 88 50 88 Z" fill="#c92a3e" stroke="#f5d27a" stroke-width="3" />
+    </svg>
+
+    <!-- 2. Silk Curtain Wipe (Page 2 -> Page 3) -->
+    <div id="silkCurtainWrap" class="absolute inset-0">
+      <div class="silk-curtain-left"></div>
+      <div class="silk-curtain-right"></div>
+    </div>
+
+    <!-- 3. Golden Starlight Flash (Page 3 -> Page 4) -->
+    <div id="starlightFlash" class="starlight-flash"></div>
+
+    <!-- 4. Rose-Gold Dissolve (Page 4 -> Page 5) -->
+    <div id="roseGoldDissolve" class="rosegold-dissolve"></div>
+  </div>
+
+  <!-- Top Navigation & Audio Bar -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 py-3 flex items-center justify-between pointer-events-none">
+    <!-- Triple-Tap Secret Trigger Badge -->
+    <button
+      id="secretBadgeBtn"
+      type="button"
+      title="19th Anniversary Celebration"
+      class="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-amber-400/70 shadow-sm text-amber-900 font-page-3-body text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase transition hover:bg-amber-50 active:scale-95">
+      <span class="text-rose-600">❤</span>
+      <span id="topBadgeText">19TH ANNIVERSARY</span>
+    </button>
+
+    <!-- Subtle 5-Page Progress Indicator -->
+    <nav aria-label="Celebration Chapters" class="pointer-events-auto hidden sm:flex items-center gap-2 bg-white/75 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-amber-300/60 shadow-sm">
+      <button type="button" onclick="jumpToPage(1)" data-dot="1" class="page-dot w-3 h-3 rounded-full bg-rose-600 ring-2 ring-amber-300 transition-all" aria-label="Page 1"></button>
+      <button type="button" onclick="jumpToPage(2)" data-dot="2" class="page-dot w-2 h-2 rounded-full bg-amber-300 transition-all" aria-label="Page 2"></button>
+      <button type="button" onclick="jumpToPage(3)" data-dot="3" class="page-dot w-2 h-2 rounded-full bg-amber-300 transition-all" aria-label="Page 3"></button>
+      <button type="button" onclick="jumpToPage(4)" data-dot="4" class="page-dot w-2 h-2 rounded-full bg-amber-300 transition-all" aria-label="Page 4"></button>
+      <button type="button" onclick="jumpToPage(5)" data-dot="5" class="page-dot w-2 h-2 rounded-full bg-amber-300 transition-all" aria-label="Page 5"></button>
+    </nav>
+
+    <!-- Web Audio Music Box Toggle -->
+    <button
+      id="musicToggleBtn"
+      type="button"
+      aria-label="Toggle Music Box Melody"
+      class="pointer-events-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-amber-400/70 shadow-sm text-rose-900 text-xs font-page-5-ui font-semibold transition hover:bg-amber-50 active:scale-95">
+      <span id="musicIcon" class="text-base leading-none">🎵</span>
+      <span id="musicLabel" class="hidden xs:inline sm:inline">Play Melody</span>
+    </button>
+  </header>
+
+  <!-- =====================================================================
+       PAGE 1: RADIANT ROSE-GOLD & BLUSH-PINK INVITATION
+       ===================================================================== -->
+  <section id="page1" class="page-section active font-page-1">
+    <!-- Floating Hearts, Bubbles & Diamonds on Page 1 -->
+    <div class="celebration-floats" aria-hidden="true">
+      <span class="float-motif text-rose-500/80 text-xl" style="left:8%; --dur:7.5s; --delay:0s; --sway:16px;">❤️</span>
+      <span class="float-motif float-bubble w-5 h-5" style="left:16%; --dur:8.5s; --delay:1.2s; --sway:-14px;"></span>
+      <span class="float-motif float-diamond" style="left:25%; --dur:6.8s; --delay:0.6s; --sway:12px;"></span>
+      <span class="float-motif text-amber-500/90 text-lg" style="left:36%; --dur:9s; --delay:2.1s; --sway:-16px;">💖</span>
+      <span class="float-motif float-bubble w-7 h-7" style="left:48%; --dur:7.8s; --delay:0.9s; --sway:15px;"></span>
+      <span class="float-motif float-diamond" style="left:60%; --dur:8.2s; --delay:1.7s; --sway:-12px;"></span>
+      <span class="float-motif text-rose-500/80 text-xl" style="left:72%; --dur:7.2s; --delay:0.4s; --sway:14px;">❤️</span>
+      <span class="float-motif float-bubble w-6 h-6" style="left:82%; --dur:8.8s; --delay:1.5s; --sway:-15px;"></span>
+      <span class="float-motif float-diamond" style="left:91%; --dur:7.6s; --delay:2.4s; --sway:10px;"></span>
+    </div>
+
+    <!-- Floating Milestone Notes -->
+    <div class="w-full max-w-2xl flex flex-wrap justify-center gap-2.5 sm:gap-4 mb-5 px-2">
+      <div class="floating-note px-3.5 py-1.5 rounded-full bg-white/90 border border-amber-300/90 shadow-md text-xs sm:text-sm text-rose-950 italic">
+        ✨ 19 Years of Love
+      </div>
+      <div class="floating-note px-3.5 py-1.5 rounded-full bg-white/90 border border-amber-300/90 shadow-md text-xs sm:text-sm text-rose-950 italic">
+        🗓️ 6,935+ Days Together
+      </div>
+      <div class="floating-note px-3.5 py-1.5 rounded-full bg-white/90 border border-amber-300/90 shadow-md text-xs sm:text-sm text-rose-950 italic">
+        🏡 Countless Memories
+      </div>
+    </div>
+
+    <!-- Ornate Royal Invitation Card -->
+    <div class="royal-card w-full max-w-xl rounded-3xl p-6 sm:p-10 text-center relative">
+      <div class="text-amber-600/85 text-lg tracking-[0.35em] uppercase mb-2">✦ ❖ ✦</div>
+
+      <p class="inline-block px-4 py-1 rounded-full bg-rose-100/90 border border-rose-300/80 tracking-[0.12em] text-xs sm:text-sm text-rose-900 font-bold mb-3 shadow-xs">
+        To the World's Most Loving Couple — Mom &amp; Dad ❤️
+      </p>
+
+      <h1 id="p1CoupleTitle" class="text-3xl sm:text-5xl font-bold text-rose-950 leading-tight mb-3">
+        Dearest Mom &amp; Dad
+      </h1>
+
+      <div class="w-24 h-[1.5px] bg-gradient-to-r from-transparent via-amber-500 to-transparent mx-auto my-4"></div>
+
+      <p class="text-base sm:text-xl text-stone-700 leading-relaxed mb-6">
+        Nineteen golden years of walking hand-in-hand, building a home filled with laughter, patience, and unconditional love. Today, we celebrate the two hearts that hold our family together.
+      </p>
+
+      <div class="mb-7 py-3 px-4 rounded-2xl bg-amber-50/90 border border-amber-300/70 inline-block">
+        <p class="text-lg sm:text-2xl font-bold text-rose-900">
+          Are you ready to open your 19th Anniversary surprise?
+        </p>
+      </div>
+
+      <!-- Interactive Playful Buttons -->
+      <div class="relative flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-7 pt-6 pb-2 min-h-[115px]">
+        <!-- YES Button with Floating Speech Bubble -->
+        <div class="relative inline-flex flex-col items-center">
+          <div class="choose-me-bubble -top-9 whitespace-nowrap px-3.5 py-1 rounded-full bg-rose-700 text-white text-xs sm:text-sm font-sans font-semibold shadow-md border border-amber-300 mb-2">
+            Choose me! Don’t choose No 🥺❤️
+            <span class="block w-2.5 h-2.5 bg-rose-700 rotate-45 mx-auto -mb-2 border-r border-b border-amber-300"></span>
+          </div>
+          <button
+            id="yesSurpriseBtn"
+            type="button"
+            class="px-7 py-4 rounded-2xl bg-gradient-to-r from-rose-700 via-red-600 to-amber-600 text-white font-bold text-base sm:text-lg shadow-lg shadow-rose-900/25 border border-amber-300/70 hover:brightness-110 active:scale-95 transition-all cursor-pointer">
+            Yes, Open the Surprise! ❤️
+          </button>
+        </div>
+
+        <!-- Runaway NO Button -->
+        <button
+          id="noRunawayBtn"
+          type="button"
+          class="px-5 py-3 rounded-2xl bg-white/90 text-stone-600 border border-stone-300 font-semibold text-sm sm:text-base shadow-sm hover:bg-stone-50 transition-transform duration-200 cursor-pointer">
+          No 🙈
+        </button>
+      </div>
+
+      <!-- Crying Emoji Feedback Bubble when "No" is tapped -->
+      <div id="noCryFeedback" class="hidden mt-2 mx-auto max-w-md px-4 py-3 rounded-2xl bg-amber-50/95 border border-amber-400 shadow-md text-rose-900 text-sm sm:text-base items-center justify-center gap-2.5">
+        <span class="text-2xl inline-block animate-bounce">😢</span>
+        <span class="font-semibold">Try again! Mom &amp; Dad’s 19th Anniversary surprise is too sweet to miss!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PAGE 2: LUXURY GIFT BOX, PARTY BALLOONS & 4-TIER ANNIVERSARY CAKE
+       ===================================================================== -->
+  <section id="page2" class="page-section overflow-hidden">
+    <!-- Rising Royal Gold & Cherry-Red Balloon Bunch (Left) -->
+    <div class="balloon-bunch fixed left-1 sm:left-6 top-16 sm:top-20 z-0 pointer-events-none opacity-90" aria-hidden="true">
+      <svg class="w-28 sm:w-40 h-56 sm:h-72" viewBox="0 0 160 280" fill="none">
+        <defs>
+          <radialGradient id="goldBalloon" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#fff4c4" />
+            <stop offset="45%" stop-color="#e5b449" />
+            <stop offset="100%" stop-color="#9c6b16" />
+          </radialGradient>
+          <radialGradient id="redBalloon" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#ff9aa4" />
+            <stop offset="45%" stop-color="#c82838" />
+            <stop offset="100%" stop-color="#78111c" />
+          </radialGradient>
+        </defs>
+        <path d="M52 108 Q45 180 78 268" stroke="#c99b42" stroke-width="1.5" fill="none" />
+        <path d="M106 96 Q112 175 78 268" stroke="#c99b42" stroke-width="1.5" fill="none" />
+        <path d="M78 134 Q74 195 78 268" stroke="#c99b42" stroke-width="1.5" fill="none" />
+        <ellipse cx="52" cy="64" rx="30" ry="38" fill="url(#goldBalloon)" />
+        <ellipse cx="42" cy="50" rx="6" ry="12" transform="rotate(-20 42 50)" fill="white" opacity="0.55" />
+        <ellipse cx="106" cy="54" rx="29" ry="37" fill="url(#redBalloon)" />
+        <ellipse cx="96" cy="40" rx="6" ry="12" transform="rotate(-20 96 40)" fill="white" opacity="0.45" />
+        <ellipse cx="78" cy="88" rx="33" ry="42" fill="url(#goldBalloon)" />
+        <polygon points="74,130 82,130 78,136" fill="#b37f20" />
+        <ellipse cx="66" cy="72" rx="7" ry="14" transform="rotate(-22 66 72)" fill="white" opacity="0.6" />
+      </svg>
+    </div>
+
+    <!-- Rising Royal Gold & Cherry-Red Balloon Bunch (Right) -->
+    <div class="balloon-bunch-right fixed right-1 sm:right-6 top-16 sm:top-24 z-0 pointer-events-none opacity-90" aria-hidden="true">
+      <svg class="w-28 sm:w-40 h-56 sm:h-72" viewBox="0 0 160 280" fill="none">
+        <path d="M55 96 Q50 175 82 268" stroke="#c99b42" stroke-width="1.5" fill="none" />
+        <path d="M108 108 Q115 180 82 268" stroke="#c99b42" stroke-width="1.5" fill="none" />
+        <path d="M82 134 Q86 195 82 268" stroke="#c99b42" stroke-width="1.5" fill="none" />
+        <ellipse cx="55" cy="54" rx="29" ry="37" fill="url(#redBalloon)" />
+        <ellipse cx="45" cy="40" rx="6" ry="12" transform="rotate(-20 45 40)" fill="white" opacity="0.45" />
+        <ellipse cx="108" cy="64" rx="30" ry="38" fill="url(#goldBalloon)" />
+        <ellipse cx="98" cy="50" rx="6" ry="12" transform="rotate(-20 98 50)" fill="white" opacity="0.55" />
+        <ellipse cx="82" cy="88" rx="33" ry="42" fill="url(#redBalloon)" />
+        <polygon points="78,130 86,130 82,136" fill="#8f1824" />
+        <ellipse cx="70" cy="72" rx="7" ry="14" transform="rotate(-22 70 72)" fill="white" opacity="0.55" />
+      </svg>
+    </div>
+
+    <!-- Ornate 4-Tier Royal 19th Wedding Anniversary Cake (Bottom-Left Corner) -->
+    <div class="fixed left-1 sm:left-5 bottom-0 z-0 pointer-events-none opacity-95" aria-hidden="true">
+      <svg class="w-48 sm:w-64 md:w-72 h-56 sm:h-72 md:h-80 overflow-visible" viewBox="0 0 280 310" fill="none">
+        <defs>
+          <radialGradient id="cakeAura" cx="50%" cy="48%" r="52%">
+            <stop offset="0%" stop-color="#ffe794" stop-opacity="0.45" />
+            <stop offset="65%" stop-color="#f5b8c4" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#ffe794" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="cakeCream" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#fff8ee" />
+            <stop offset="50%" stop-color="#fffdf9" />
+            <stop offset="100%" stop-color="#f3dfc4" />
+          </linearGradient>
+          <linearGradient id="cakeRoseTier" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f9cdd5" />
+            <stop offset="50%" stop-color="#ffe5ea" />
+            <stop offset="100%" stop-color="#e3a1ae" />
+          </linearGradient>
+          <linearGradient id="cakeGoldTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#b88424" />
+            <stop offset="45%" stop-color="#f7dc88" />
+            <stop offset="100%" stop-color="#9e6d16" />
+          </linearGradient>
+          <radialGradient id="flameGrad" cx="50%" cy="70%" r="60%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="45%" stop-color="#ffe066" />
+            <stop offset="100%" stop-color="#ff7b29" />
+          </radialGradient>
+        </defs>
+
+        <circle cx="140" cy="165" r="120" fill="url(#cakeAura)" />
+
+        <path d="M115 280 L165 280 L152 298 L128 298 Z" fill="url(#cakeGoldTrim)" />
+        <ellipse cx="140" cy="300" rx="54" ry="8" fill="url(#cakeGoldTrim)" />
+        <ellipse cx="140" cy="278" rx="112" ry="12" fill="url(#cakeGoldTrim)" stroke="#fff3c4" stroke-width="1.2" />
+
+        <rect x="44" y="222" width="192" height="54" rx="10" fill="url(#cakeCream)" stroke="#d4a441" stroke-width="1.5" />
+        <path d="M44 238 Q68 252 92 238 Q116 252 140 238 Q164 252 188 238 Q212 252 236 238" stroke="#d4a441" stroke-width="2" fill="none" />
+        <rect x="44" y="266" width="192" height="10" rx="4" fill="url(#cakeGoldTrim)" />
+
+        <rect x="64" y="172" width="152" height="50" rx="10" fill="url(#cakeRoseTier)" stroke="#d4a441" stroke-width="1.5" />
+        <path d="M64 188 Q89 200 114 188 Q140 200 166 188 Q191 200 216 188" stroke="#fff6e0" stroke-width="2" fill="none" />
+        <rect x="64" y="213" width="152" height="9" rx="4" fill="url(#cakeGoldTrim)" />
+
+        <rect x="84" y="126" width="112" height="46" rx="9" fill="url(#cakeCream)" stroke="#d4a441" stroke-width="1.5" />
+        <circle cx="104" cy="149" r="3" fill="#d4a441" />
+        <circle cx="122" cy="149" r="3" fill="#c92a3e" />
+        <circle cx="140" cy="149" r="3.5" fill="#d4a441" />
+        <circle cx="158" cy="149" r="3" fill="#c92a3e" />
+        <circle cx="176" cy="149" r="3" fill="#d4a441" />
+        <rect x="84" y="164" width="112" height="8" rx="4" fill="url(#cakeGoldTrim)" />
+
+        <rect x="104" y="86" width="72" height="40" rx="8" fill="url(#cakeRoseTier)" stroke="#d4a441" stroke-width="1.5" />
+        <rect x="104" y="119" width="72" height="7" rx="3" fill="url(#cakeGoldTrim)" />
+
+        <circle cx="56" cy="222" r="8" fill="#c92a3e" />
+        <circle cx="67" cy="224" r="6" fill="#f28498" />
+        <circle cx="222" cy="222" r="8" fill="#c92a3e" />
+        <circle cx="211" cy="224" r="6" fill="#f28498" />
+        <circle cx="78" cy="172" r="6.5" fill="#d4a441" />
+        <circle cx="202" cy="172" r="6.5" fill="#d4a441" />
+
+        <rect x="116" y="60" width="5" height="26" rx="2" fill="#fff3c4" stroke="#d4a441" stroke-width="1" />
+        <ellipse class="candle-flame" cx="118.5" cy="52" rx="4.5" ry="8" fill="url(#flameGrad)" />
+
+        <rect x="159" y="60" width="5" height="26" rx="2" fill="#fff3c4" stroke="#d4a441" stroke-width="1" />
+        <ellipse class="candle-flame" style="animation-delay: 0.45s;" cx="161.5" cy="52" rx="4.5" ry="8" fill="url(#flameGrad)" />
+
+        <path d="M140 84 C140 84 121 70 121 56 C121 48 127 42 134 42 C137 42 139 44 140 47 C141 44 143 42 146 42 C153 42 159 48 159 56 C159 70 140 84 140 84 Z" fill="#c92a3e" stroke="#f7dc88" stroke-width="1.8" />
+        <text x="140" y="65" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="#fff6d6">19</text>
+
+        <circle class="cake-sparkle" cx="85" cy="95" r="3" fill="#fff2b2" />
+        <circle class="cake-sparkle" cx="198" cy="102" r="3.5" fill="#ffe07d" style="animation-delay: 0.7s;" />
+        <circle class="cake-sparkle" cx="55" cy="148" r="3" fill="#fff2b2" style="animation-delay: 1.2s;" />
+        <circle class="cake-sparkle" cx="226" cy="152" r="3" fill="#ffe07d" style="animation-delay: 0.4s;" />
+        <path class="cake-floating-heart" d="M98 76 C98 76 90 70 90 64 C90 61 93 58 96 58 C97 58 98 59 98 60 C98 59 99 58 100 58 C103 58 106 61 106 64 C106 70 98 76 98 76 Z" fill="#ff9eb0" />
+        <path class="cake-floating-heart" style="animation-delay: 2.3s;" d="M184 74 C184 74 176 68 176 62 C176 59 179 56 182 56 C183 56 184 57 184 58 C184 57 185 56 186 56 C189 56 192 59 192 62 C192 68 184 74 184 74 Z" fill="#f5d27a" />
+      </svg>
+    </div>
+
+    <!-- Main Page 2 Content -->
+    <!-- Golden Hearts & Sparkle Accents Rising Across Page 2 -->
+    <div class="celebration-floats" aria-hidden="true">
+      <span class="float-motif text-amber-300 text-xl drop-shadow-[0_0_8px_rgba(245,210,122,0.85)]" style="left:12%; --dur:7.4s; --delay:0.2s; --sway:14px;">💛</span>
+      <span class="float-motif float-bubble w-5 h-5" style="left:24%; --dur:8.6s; --delay:1.4s; --sway:-12px;"></span>
+      <span class="float-motif text-amber-200 text-2xl drop-shadow-[0_0_10px_rgba(245,210,122,0.9)]" style="left:38%; --dur:8.1s; --delay:0.8s; --sway:16px;">💛</span>
+      <span class="float-motif float-diamond" style="left:52%; --dur:7.2s; --delay:1.9s; --sway:-14px;"></span>
+      <span class="float-motif text-amber-300 text-xl drop-shadow-[0_0_8px_rgba(245,210,122,0.85)]" style="left:68%; --dur:7.9s; --delay:0.5s; --sway:15px;">💛</span>
+      <span class="float-motif text-amber-200 text-2xl drop-shadow-[0_0_10px_rgba(245,210,122,0.9)]" style="left:84%; --dur:8.4s; --delay:1.6s; --sway:-15px;">💛</span>
+    </div>
+
+    <div class="relative z-10 w-full max-w-2xl text-center flex flex-col items-center px-3">
+      <h2 id="p2Headline" class="font-page-2-script text-4xl sm:text-6xl md:text-7xl text-amber-200 drop-shadow-[0_4px_18px_rgba(245,210,122,0.45)] leading-tight mb-2">
+        Happy 19th Anniversary, Mom &amp; Dad!
+      </h2>
+
+      <p class="font-page-2-serif italic text-lg sm:text-2xl text-amber-100/95 mb-8">
+        Wrapped with nineteen years of gratitude, warmth, and love…
+      </p>
+
+      <!-- Interactive 3D-Style Luxury Velvet & Gold-Ribboned Gift Box -->
+      <div id="giftStage" class="gift-stage gift-wobble relative w-64 sm:w-72 h-72 sm:h-80 flex items-center justify-center my-2" role="button" tabindex="0" aria-label="Tap the gift box to unwrap">
+        <div class="gift-light-rays absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div class="w-60 h-60 rounded-full bg-gradient-to-t from-amber-300/75 via-yellow-200/65 to-transparent blur-xl"></div>
+        </div>
+
+        <!-- 3 Dedicated Miniature Polaroids Bursting Out on Unwrap (Slots 1-3) -->
+        <div id="miniBurst1" role="button" tabindex="0" title="Tap to view photo" class="mini-polaroid-burst p1 absolute z-20 w-22 sm:w-26 bg-white p-1.5 pb-3.5 rounded-md shadow-xl border border-amber-300">
+          <img id="burstImg1" src="" alt="Gift Memory 1" class="w-20 sm:w-24 h-16 sm:h-20 object-cover rounded-sm" />
+          <p id="burstCap1" class="text-[9px] font-page-2-serif italic text-rose-900 mt-1 truncate max-w-[5.5rem]">Forever Together</p>
+        </div>
+        <div id="miniBurst2" role="button" tabindex="0" title="Tap to view photo" class="mini-polaroid-burst p2 absolute z-20 w-24 sm:w-28 bg-white p-1.5 pb-3.5 rounded-md shadow-xl border border-amber-300">
+          <img id="burstImg2" src="" alt="Gift Memory 2" class="w-22 sm:w-26 h-20 sm:h-24 object-cover rounded-sm" />
+          <p id="burstCap2" class="text-[10px] font-page-2-serif italic text-rose-900 mt-1 truncate max-w-[6rem]">19 Years of Joy</p>
+        </div>
+        <div id="miniBurst3" role="button" tabindex="0" title="Tap to view photo" class="mini-polaroid-burst p3 absolute z-20 w-22 sm:w-26 bg-white p-1.5 pb-3.5 rounded-md shadow-xl border border-amber-300">
+          <img id="burstImg3" src="" alt="Gift Memory 3" class="w-20 sm:w-24 h-16 sm:h-20 object-cover rounded-sm" />
+          <p id="burstCap3" class="text-[9px] font-page-2-serif italic text-rose-900 mt-1 truncate max-w-[5.5rem]">Our Role Models</p>
+        </div>
+
+        <!-- Luxury Gift Box SVG -->
+        <div class="gift-box-wrapper relative z-10 w-56 sm:w-64 h-56 sm:h-64">
+          <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-2xl">
+            <defs>
+              <linearGradient id="velvetCrimson" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#c92a3e" />
+                <stop offset="55%" stop-color="#9e1929" />
+                <stop offset="100%" stop-color="#6e0e19" />
+              </linearGradient>
+              <linearGradient id="velvetLid" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#dc3549" />
+                <stop offset="100%" stop-color="#8c1423" />
+              </linearGradient>
+              <linearGradient id="royalSilkRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#b88424" />
+                <stop offset="35%" stop-color="#f7dc88" />
+                <stop offset="65%" stop-color="#d4a441" />
+                <stop offset="100%" stop-color="#9e6d16" />
+              </linearGradient>
+            </defs>
+
+            <ellipse cx="120" cy="224" rx="82" ry="12" fill="rgba(10, 18, 45, 0.35)" />
+
+            <rect x="42" y="102" width="156" height="116" rx="12" fill="url(#velvetCrimson)" stroke="#f5d27a" stroke-width="1.5" />
+            <rect x="42" y="102" width="156" height="14" fill="rgba(0,0,0,0.22)" />
+            <rect x="106" y="102" width="28" height="116" fill="url(#royalSilkRibbon)" />
+            <rect x="42" y="148" width="156" height="22" fill="url(#royalSilkRibbon)" opacity="0.92" />
+            <circle cx="120" cy="159" r="19" fill="#fdf6e7" stroke="#b88424" stroke-width="2.5" />
+            <text x="120" y="165" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="16" fill="#9e1929">19</text>
+
+            <g class="gift-lid">
+              <path d="M120 74 C92 34 52 44 66 74 C76 92 106 82 120 74 Z" fill="url(#royalSilkRibbon)" stroke="#9e6d16" stroke-width="1.2" />
+              <path d="M120 74 C148 34 188 44 174 74 C164 92 134 82 120 74 Z" fill="url(#royalSilkRibbon)" stroke="#9e6d16" stroke-width="1.2" />
+              <path d="M112 76 L86 104 L98 106 L118 82 Z" fill="url(#royalSilkRibbon)" />
+              <path d="M128 76 L154 104 L142 106 L122 82 Z" fill="url(#royalSilkRibbon)" />
+              <rect x="34" y="74" width="172" height="32" rx="9" fill="url(#velvetLid)" stroke="#f5d27a" stroke-width="1.5" />
+              <rect x="106" y="74" width="28" height="32" fill="url(#royalSilkRibbon)" />
+              <rect x="109" y="64" width="22" height="18" rx="6" fill="#f7dc88" stroke="#9e6d16" stroke-width="1.5" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <p id="giftPromptText" class="mt-3 px-5 py-2 rounded-full bg-white/95 border border-amber-300 shadow-md font-page-2-serif text-lg sm:text-xl font-semibold text-rose-950 animate-pulse">
+        Tap the Gift to Unwrap ✨
+      </p>
+
+      <div id="p2NextWrap" class="hidden mt-5 flex-col items-center gap-3">
+        <p class="font-page-2-serif italic text-base sm:text-xl text-rose-950 bg-white/95 px-5 py-2 rounded-2xl border border-amber-300 shadow-sm">
+          “Tap any popped Polaroid to zoom in, or continue below!”
+        </p>
+        <button
+          id="toPage3Btn"
+          type="button"
+          class="px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-500 via-amber-600 to-rose-700 text-white font-page-3-body font-semibold text-sm sm:text-base tracking-wide shadow-lg border border-amber-200/70 hover:brightness-110 active:scale-95 transition cursor-pointer">
+          Continue to Our Tribute →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PAGE 3: EDITORIAL TRIBUTE
+       ===================================================================== -->
+  <section id="page3" class="page-section font-page-3-body">
+    <div class="royal-card w-full max-w-3xl rounded-3xl p-6 sm:p-11 text-center">
+      <span class="inline-block px-4 py-1 rounded-full bg-rose-100/80 border border-rose-200 text-rose-800 text-xs font-semibold tracking-[0.2em] uppercase mb-3">
+        Chapter III • A Masterpiece of Devotion
+      </span>
+
+      <h2 id="p3HeadingText" class="font-page-3-display text-3xl sm:text-5xl md:text-6xl font-bold text-rose-950 leading-tight mb-4">
+        Nineteen Years of Unbreakable Love &amp; Grace
+      </h2>
+
+      <div class="w-24 h-[2px] bg-amber-400 mx-auto mb-6"></div>
+
+      <p id="p3TributeBody" class="text-stone-700 text-sm sm:text-lg leading-relaxed max-w-2xl mx-auto mb-8 font-normal">
+        For nineteen remarkable years, you have turned every season of life into a masterpiece of devotion—walking hand-in-hand with unwavering patience, gentle strength, and endless laughter. Thank you for showing us what true, selfless partnership looks like every single day.
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-9">
+        <div class="p-4 rounded-2xl bg-white/90 border border-amber-300/80 shadow-sm">
+          <div class="font-page-3-display text-3xl sm:text-4xl font-bold text-rose-800">19</div>
+          <div class="text-[11px] sm:text-xs uppercase tracking-wider text-stone-600 font-semibold mt-1">Years</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/90 border border-amber-300/80 shadow-sm">
+          <div class="font-page-3-display text-3xl sm:text-4xl font-bold text-amber-700">228</div>
+          <div class="text-[11px] sm:text-xs uppercase tracking-wider text-stone-600 font-semibold mt-1">Months</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/90 border border-amber-300/80 shadow-sm">
+          <div class="font-page-3-display text-3xl sm:text-4xl font-bold text-rose-800">6,939</div>
+          <div class="text-[11px] sm:text-xs uppercase tracking-wider text-stone-600 font-semibold mt-1">Days</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/90 border border-amber-300/80 shadow-sm">
+          <div class="font-page-3-display text-3xl sm:text-4xl font-bold text-amber-700">1</div>
+          <div class="text-[11px] sm:text-xs uppercase tracking-wider text-stone-600 font-semibold mt-1">Unbreakable Bond</div>
+        </div>
+      </div>
+
+      <button
+        id="toPage4Btn"
+        type="button"
+        class="px-8 py-4 rounded-full bg-gradient-to-r from-amber-600 via-rose-700 to-rose-800 text-white font-semibold text-sm sm:text-base tracking-wide shadow-lg shadow-rose-900/20 hover:brightness-110 active:scale-95 transition cursor-pointer">
+        Walk Down Memory Lane ✨
+      </button>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PAGE 4: FAIRY-LIGHT STRING-CLIPPED POLAROID GALLERY
+       ===================================================================== -->
+  <section id="page4" class="page-section font-page-4-serif">
+    <div class="w-full max-w-5xl text-center mb-3 px-2">
+      <p class="uppercase tracking-[0.22em] text-xs text-amber-800 font-page-3-body font-semibold mb-1">
+        Chapter IV • Captured Moments
+      </p>
+      <h2 class="font-page-3-display text-3xl sm:text-5xl font-bold text-rose-950">
+        Moments Hung in Golden Light
+      </h2>
+      <p class="text-xs sm:text-sm text-stone-600 italic mt-1">
+        Tap any clipped Polaroid to spotlight the memory ✨
+      </p>
+    </div>
+
+    <div class="w-full max-w-5xl overflow-hidden -mb-4 sm:-mb-6 pointer-events-none" aria-hidden="true">
+      <svg viewBox="0 0 1000 90" class="w-full h-14 sm:h-20">
+        <path d="M-10 15 Q250 75 500 28 Q750 78 1010 15" stroke="#8c6239" stroke-width="3" fill="none" />
+        <g class="fairy-bulb"><circle cx="80" cy="34" r="6" fill="#ffe58f" /><circle cx="80" cy="34" r="12" fill="#ffd666" opacity="0.35" /></g>
+        <g class="fairy-bulb"><circle cx="195" cy="49" r="6" fill="#ffe58f" /><circle cx="195" cy="49" r="12" fill="#ffd666" opacity="0.35" /></g>
+        <g class="fairy-bulb"><circle cx="320" cy="46" r="6" fill="#ffe58f" /><circle cx="320" cy="46" r="12" fill="#ffd666" opacity="0.35" /></g>
+        <g class="fairy-bulb"><circle cx="445" cy="32" r="6" fill="#ffe58f" /><circle cx="445" cy="32" r="12" fill="#ffd666" opacity="0.35" /></g>
+        <g class="fairy-bulb"><circle cx="565" cy="33" r="6" fill="#ffe58f" /><circle cx="565" cy="33" r="12" fill="#ffd666" opacity="0.35" /></g>
+        <g class="fairy-bulb"><circle cx="690" cy="48" r="6" fill="#ffe58f" /><circle cx="690" cy="48" r="12" fill="#ffd666" opacity="0.35" /></g>
+        <g class="fairy-bulb"><circle cx="815" cy="47" r="6" fill="#ffe58f" /><circle cx="815" cy="47" r="12" fill="#ffd666" opacity="0.35" /></g>
+        <g class="fairy-bulb"><circle cx="925" cy="31" r="6" fill="#ffe58f" /><circle cx="925" cy="31" r="12" fill="#ffd666" opacity="0.35" /></g>
+      </svg>
+    </div>
+
+    <div id="polaroidGalleryGrid" class="w-full max-w-5xl grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-7 px-3 sm:px-6 mb-9"></div>
+
+    <button
+      id="toPage5Btn"
+      type="button"
+      class="px-8 py-4 rounded-full bg-gradient-to-r from-rose-700 via-red-600 to-amber-600 text-white font-page-5-ui font-bold text-sm sm:text-base shadow-lg shadow-rose-900/25 hover:brightness-110 active:scale-95 transition cursor-pointer">
+      A Special Hug &amp; Wish Awaits 🧸
+    </button>
+  </section>
+
+  <!-- =====================================================================
+       PAGE 5: VIRTUAL-HUG GIANT TEDDY BEAR & CORKED WISH BOTTLE
+       ===================================================================== -->
+  <section id="page5" class="page-section font-page-5-serif">
+    <div class="w-full max-w-4xl text-center mb-6 px-2">
+      <p class="uppercase tracking-[0.22em] text-xs text-amber-800 font-page-5-ui font-bold mb-1">
+        Chapter V • Forever &amp; Always
+      </p>
+      <h2 class="font-page-2-script text-4xl sm:text-6xl gold-shimmer-text leading-tight">
+        May Your Bond Shine Always ❤️
+      </h2>
+    </div>
+
+    <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 px-3 items-stretch">
+      <!-- Card 1: Giant Huggable Plush Teddy Bear -->
+      <div class="royal-card rounded-3xl p-6 flex flex-col items-center justify-between text-center">
+        <span class="px-3.5 py-1 rounded-full bg-rose-100 text-rose-800 font-page-5-ui text-xs font-bold">
+          Tap Teddy for a Big Anniversary Hug! 🤗
+        </span>
+
+        <div id="teddyStage" class="teddy-container my-4 w-52 sm:w-60 h-56 sm:h-64 flex items-center justify-center" role="button" tabindex="0" aria-label="Tap Teddy Bear for a virtual hug">
+          <svg viewBox="0 0 240 250" class="w-full h-full drop-shadow-xl overflow-visible">
+            <defs>
+              <radialGradient id="plushFur" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#e3a872" />
+                <stop offset="65%" stop-color="#bd7c46" />
+                <stop offset="100%" stop-color="#8c5427" />
+              </radialGradient>
+              <radialGradient id="plushSnout" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#fff4e6" />
+                <stop offset="100%" stop-color="#e8c7a3" />
+              </radialGradient>
+              <radialGradient id="heart19Grad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ff6b7a" />
+                <stop offset="55%" stop-color="#c92335" />
+                <stop offset="100%" stop-color="#82101d" />
+              </radialGradient>
+            </defs>
+
+            <circle cx="72" cy="52" r="24" fill="url(#plushFur)" />
+            <circle cx="72" cy="52" r="13" fill="#f3cfa9" />
+            <circle cx="168" cy="52" r="24" fill="url(#plushFur)" />
+            <circle cx="168" cy="52" r="13" fill="#f3cfa9" />
+
+            <ellipse cx="120" cy="168" rx="64" ry="62" fill="url(#plushFur)" />
+            <ellipse cx="120" cy="172" rx="42" ry="42" fill="#f3cfa9" opacity="0.55" />
+
+            <ellipse cx="82" cy="224" rx="26" ry="18" fill="url(#plushFur)" />
+            <ellipse cx="82" cy="224" rx="15" ry="10" fill="#f3cfa9" />
+            <ellipse cx="158" cy="224" rx="26" ry="18" fill="url(#plushFur)" />
+            <ellipse cx="158" cy="224" rx="15" ry="10" fill="#f3cfa9" />
+
+            <circle cx="120" cy="86" r="48" fill="url(#plushFur)" />
+            <ellipse cx="88" cy="96" rx="10" ry="6" fill="#f27988" opacity="0.55" />
+            <ellipse cx="152" cy="96" rx="10" ry="6" fill="#f27988" opacity="0.55" />
+            <circle cx="101" cy="78" r="5.5" fill="#2b1710" />
+            <circle cx="99" cy="76" r="2" fill="#ffffff" />
+            <circle cx="139" cy="78" r="5.5" fill="#2b1710" />
+            <circle cx="137" cy="76" r="2" fill="#ffffff" />
+            <ellipse cx="120" cy="96" rx="21" ry="16" fill="url(#plushSnout)" />
+            <ellipse cx="120" cy="90" rx="7" ry="5" fill="#4a2618" />
+            <path d="M120 95 L120 102 M111 101 Q120 109 129 101" stroke="#4a2618" stroke-width="2.5" stroke-linecap="round" fill="none" />
+
+            <g class="teddy-arm-left">
+              <ellipse cx="56" cy="154" rx="22" ry="34" transform="rotate(24 56 154)" fill="url(#plushFur)" stroke="#8c5427" stroke-width="1" />
+            </g>
+            <g class="teddy-arm-right">
+              <ellipse cx="184" cy="154" rx="22" ry="34" transform="rotate(-24 184 154)" fill="url(#plushFur)" stroke="#8c5427" stroke-width="1" />
+            </g>
+
+            <g class="teddy-heart-glow">
+              <path d="M120 202 C120 202 74 170 74 138 C74 121 87 109 102 109 C111 109 117 114 120 121 C123 114 129 109 138 109 C153 109 166 121 166 138 C166 170 120 202 120 202 Z" fill="url(#heart19Grad)" stroke="#f5d27a" stroke-width="2.5" />
+              <text x="120" y="160" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="28" fill="#fff6d6">19</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="teddyHugBanner" class="min-h-[54px] flex items-center justify-center px-3 py-2 rounded-2xl bg-rose-50/90 border border-rose-200 text-rose-900 font-page-5-ui font-semibold text-xs sm:text-sm">
+          Tap the teddy bear above to receive a warm hug!
+        </div>
+      </div>
+
+      <!-- Card 2: Glowing Corked Wish Bottle -->
+      <div class="royal-card rounded-3xl p-6 flex flex-col items-center justify-between text-center">
+        <span class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 font-page-5-ui text-xs font-bold">
+          Tap to Uncork Your Wish 📜
+        </span>
+
+        <div id="bottleStage" class="bottle-container my-4 w-52 sm:w-60 h-56 sm:h-64 flex items-center justify-center" role="button" tabindex="0" aria-label="Tap to uncork the wish bottle">
+          <svg viewBox="0 0 220 250" class="w-full h-full drop-shadow-xl overflow-visible">
+            <defs>
+              <linearGradient id="glassTint" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(255, 255, 255, 0.85)" />
+                <stop offset="50%" stop-color="rgba(235, 246, 255, 0.45)" />
+                <stop offset="100%" stop-color="rgba(212, 164, 65, 0.35)" />
+              </linearGradient>
+              <radialGradient id="bottleInnerGlow" cx="50%" cy="65%" r="50%">
+                <stop offset="0%" stop-color="#ffe794" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#ffe794" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <ellipse cx="110" cy="165" rx="54" ry="62" fill="url(#bottleInnerGlow)" />
+
+            <g class="bottle-cork">
+              <path d="M94 26 L126 26 L122 54 L98 54 Z" fill="#b87d4b" stroke="#7d4e27" stroke-width="1.5" />
+              <ellipse cx="110" cy="26" rx="16" ry="4" fill="#d49a68" />
+            </g>
+
+            <g transform="rotate(-12 110 165)">
+              <rect x="94" y="114" width="32" height="94" rx="6" fill="#fdf1d6" stroke="#c99b42" stroke-width="1.5" />
+              <rect x="93" y="156" width="34" height="9" fill="#b92b3a" />
+              <circle cx="110" cy="160.5" r="6" fill="#d4a441" />
+            </g>
+
+            <path d="M92 52 L128 52 L128 76 C128 92 162 104 162 136 L162 206 C162 222 150 232 134 232 L86 232 C70 232 58 222 58 206 L58 136 C58 104 92 92 92 76 Z" fill="url(#glassTint)" stroke="#d4a441" stroke-width="2.5" />
+            <rect x="87" y="48" width="46" height="8" rx="4" fill="rgba(255,255,255,0.85)" stroke="#d4a441" stroke-width="1.8" />
+            <path d="M91 74 Q110 80 129 74" stroke="#9e6d16" stroke-width="3" fill="none" />
+            <path d="M110 92 C110 92 100 84 100 78 C100 74 103 71 106 71 C108 71 109 72 110 74 C111 72 112 71 114 71 C117 71 120 74 120 78 C120 84 110 92 110 92 Z" fill="#c92335" />
+            <path d="M72 135 L72 200" stroke="white" stroke-width="4" stroke-linecap="round" opacity="0.65" />
+
+            <circle class="bottle-sparkle" cx="84" cy="145" r="3.5" fill="#fff2b2" />
+            <circle class="bottle-sparkle" cx="136" cy="135" r="4" fill="#ffe07d" style="animation-delay: 0.7s;" />
+            <circle class="bottle-sparkle" cx="132" cy="195" r="3.5" fill="#fff2b2" style="animation-delay: 1.3s;" />
+            <circle class="bottle-sparkle" cx="82" cy="198" r="3" fill="#ffe07d" style="animation-delay: 1.8s;" />
+          </svg>
+        </div>
+
+        <button
+          id="openScrollBtn"
+          type="button"
+          class="px-5 py-2.5 rounded-full bg-amber-100 hover:bg-amber-200 border border-amber-400 text-amber-950 font-page-5-ui font-bold text-xs sm:text-sm transition cursor-pointer">
+          Read Personal Wish Scroll ✨
+        </button>
+      </div>
+    </div>
+
+    <button
+      id="replayBtn"
+      type="button"
+      class="mt-8 px-4 py-2 rounded-full text-xs sm:text-sm font-page-5-ui font-semibold text-rose-900/80 hover:text-rose-950 hover:bg-white/60 transition cursor-pointer">
+      Replay from Beginning ↺
+    </button>
+  </section>
+
+  <!-- =====================================================================
+       POLAROID SPOTLIGHT MODAL (PAGE 2 & PAGE 4)
+       ===================================================================== -->
+  <div id="polaroidModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/70 backdrop-blur-sm">
+    <div class="relative w-full max-w-md bg-white rounded-2xl p-4 sm:p-5 pb-6 shadow-2xl border-2 border-amber-300 text-center">
+      <button id="closePolaroidModal" type="button" aria-label="Close memory" class="absolute -top-3.5 -right-3.5 w-9 h-9 rounded-full bg-rose-700 text-white font-bold shadow-md hover:bg-rose-800 cursor-pointer">✕</button>
+
+      <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-amber-50 border border-amber-200 mb-4">
+        <img id="modalPhotoImg" src="" alt="Spotlight Memory" class="w-full h-full object-cover" />
+      </div>
+
+      <span id="modalPhotoTag" class="inline-block px-3 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-page-3-body font-semibold mb-1.5">
+        Memory #1
+      </span>
+      <p id="modalPhotoCaption" class="font-page-4-serif italic text-lg sm:text-xl text-rose-950">
+        Caption goes here
+      </p>
+
+      <div class="mt-4 flex items-center justify-between gap-3">
+        <button id="prevPhotoBtn" type="button" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs sm:text-sm font-page-5-ui font-bold cursor-pointer">← Previous</button>
+        <button id="nextPhotoBtn" type="button" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs sm:text-sm font-page-5-ui font-bold cursor-pointer">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       UNCORKED WISH SCROLL MODAL (PAGE 5)
+       ===================================================================== -->
+  <div id="wishScrollModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/70 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg rounded-3xl p-6 sm:p-9 bg-gradient-to-b from-[#fffaf0] via-[#fdf1d6] to-[#f7e3b9] border-2 border-amber-500 shadow-2xl text-center">
+      <button id="closeWishModal" type="button" aria-label="Close wish scroll" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-rose-800/90 text-white font-bold hover:bg-rose-900 cursor-pointer">✕</button>
+
+      <div class="text-amber-700 text-sm tracking-[0.3em] uppercase mb-2">✦ A Wish From The Heart ✦</div>
+      <h3 class="font-page-2-script text-4xl sm:text-5xl text-rose-900 mb-4">
+        Dearest Mom &amp; Dad,
+      </h3>
+
+      <div class="max-h-[52vh] overflow-y-auto px-2">
+        <p id="wishLetterBody" class="font-page-5-serif text-base sm:text-lg text-stone-800 leading-relaxed whitespace-pre-line mb-6">
+          Happy 19th Wedding Anniversary! Watching the two of you love, support, and stand beside each other through every season of life is the greatest blessing I could ever ask for. You have built a home overflowing with kindness, strength, and warmth. May the years ahead bring you endless health, laughter, and new adventures together.
+        </p>
+      </div>
+
+      <p id="wishLetterSignature" class="font-page-2-script text-3xl sm:text-4xl text-rose-800">
+        — With endless love, Your Yagna ❤️
+      </p>
+    </div>
+  </div>
+
+  <!-- Subtle Creator Setup Button -->
+  <button
+    id="subtleCreatorBtn"
+    type="button"
+    class="fixed bottom-3 right-3 z-40 px-3 py-1.5 rounded-full bg-white/75 backdrop-blur-md border border-amber-300/70 text-[11px] font-page-5-ui font-semibold text-stone-600 hover:text-rose-900 hover:bg-white shadow-sm transition cursor-pointer">
+    ⚙ Creator Setup
+  </button>
+
+  <!-- Hidden Behind-the-Scenes Creator Mode Modal -->
+  <div id="creatorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-stone-950/75 backdrop-blur-md">
+    <div class="w-full max-w-2xl max-h-[90vh] flex flex-col bg-white rounded-3xl border-2 border-amber-400 shadow-2xl overflow-hidden font-page-5-ui">
+      <div class="px-5 py-4 bg-gradient-to-r from-rose-900 to-amber-800 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base sm:text-lg">Behind-the-Scenes Creator Mode</h3>
+          <p class="text-xs text-amber-100">Upload photos, customize notes &amp; export a standalone file for Mom &amp; Dad</p>
+        </div>
+        <button id="closeCreatorModal" type="button" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 text-sm text-stone-800">
+        <label class="flex items-center justify-between p-3.5 rounded-2xl bg-amber-50 border border-amber-300 cursor-pointer">
+          <div>
+            <span class="font-bold text-rose-950 block">Lock for Parents (Hide Creator Setup Link)</span>
+            <span class="text-xs text-stone-600">When ON, the bottom-right setup button vanishes. Triple-tap the top "19TH ANNIVERSARY" badge or press Shift+E anytime to reopen.</span>
+          </div>
+          <input id="lockParentsCheckbox" type="checkbox" class="w-5 h-5 accent-rose-700 cursor-pointer" />
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Page 1 Greeting</label>
+            <input id="editP1Title" type="text" class="w-full px-3 py-2 rounded-xl border border-stone-300 focus:outline-none focus:border-rose-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Page 2 Headline</label>
+            <input id="editP2Headline" type="text" class="w-full px-3 py-2 rounded-xl border border-stone-300 focus:outline-none focus:border-rose-600" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Page 3 Tribute Heading</label>
+          <input id="editP3Heading" type="text" class="w-full px-3 py-2 rounded-xl border border-stone-300 focus:outline-none focus:border-rose-600" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Page 3 Editorial Tribute</label>
+          <textarea id="editP3Tribute" rows="3" class="w-full px-3 py-2 rounded-xl border border-stone-300 focus:outline-none focus:border-rose-600"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Page 5 Wish Bottle Letter</label>
+          <textarea id="editWishMessage" rows="4" class="w-full px-3 py-2 rounded-xl border border-stone-300 focus:outline-none focus:border-rose-600"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Wish Bottle Signature</label>
+          <input id="editWishSignature" type="text" class="w-full px-3 py-2 rounded-xl border border-stone-300 focus:outline-none focus:border-rose-600" />
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs font-bold text-stone-700 uppercase">All 9 Distinct Photo Slots</label>
+            <label class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 font-bold text-xs cursor-pointer">
+              + Batch Upload (Up to 9 Photos)
+              <input id="batchPhotoInput" type="file" accept="image/*" multiple class="hidden" />
+            </label>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-300/80">
+            <p class="text-xs font-bold text-amber-900 uppercase tracking-wider mb-2.5">
+              🎁 Gift Box Surprise Photos (Slots 1–3 • Pop out on Page 2)
+            </p>
+            <div id="creatorGiftSlots" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-rose-50/60 border border-rose-200">
+            <p class="text-xs font-bold text-rose-900 uppercase tracking-wider mb-2.5">
+              ✨ Fairy-Light Gallery Photos (Slots 4–9 • Hang on Page 4)
+            </p>
+            <div id="creatorGallerySlots" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-stone-50 border-t border-stone-200 flex flex-wrap items-center justify-between gap-2">
+        <button id="resetDefaultsBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold text-stone-600 hover:bg-stone-200 cursor-pointer">
+          Reset Defaults
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="saveCreatorBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
+            Save Changes
+          </button>
+          <button id="downloadHtmlBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-600 to-amber-700 hover:brightness-110 text-white text-xs sm:text-sm font-bold shadow cursor-pointer">
+            Download Ready-to-Share HTML ⬇
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Pill -->
+  <div id="toastBanner" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-rose-950 text-amber-100 text-xs sm:text-sm font-page-5-ui font-semibold shadow-xl border border-amber-400/50">
+    Saved!
+  </div>
+
+  <script>
+    function createIllustratedMemorySvg(bgStart, bgEnd, accent, title, subtitle) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${bgStart}"/>
+              <stop offset="100%" stop-color="${bgEnd}"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="300" fill="url(#g)"/>
+          <circle cx="200" cy="128" r="76" fill="rgba(255,255,255,0.45)"/>
+          <path d="M200 176 C200 176 142 136 142 98 C142 78 158 64 176 64 C187 64 196 70 200 78 C204 70 213 64 224 64 C242 64 258 78 258 98 C258 136 200 176 200 176 Z" fill="${accent}"/>
+          <circle cx="115" cy="70" r="4" fill="#fff3c4"/>
+          <circle cx="288" cy="84" r="5" fill="#fff3c4"/>
+          <circle cx="96" cy="175" r="3.5" fill="#fff3c4"/>
+          <circle cx="304" cy="170" r="4" fill="#fff3c4"/>
+          <text x="200" y="224" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="22" fill="#4a1d24">${title}</text>
+          <text x="200" y="250" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#6e363e">${subtitle}</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+    }
+
+    const DEFAULT_PHOTOS = [
+      {
+        src: createIllustratedMemorySvg('#fff1d6', '#f4cb78', '#b92b3a', 'Gift Surprise #1', 'Our Forever Love'),
+        caption: 'Forever Together — Where every smile begins.',
+        tag: 'Gift Surprise #1'
+      },
+      {
+        src: createIllustratedMemorySvg('#fde4dc', '#f3b7aa', '#c92a3e', 'Gift Surprise #2', '19 Golden Years'),
+        caption: '19 Years of Joy — Hand in hand always.',
+        tag: 'Gift Surprise #2'
+      },
+      {
+        src: createIllustratedMemorySvg('#fbe2e8', '#f0b3c2', '#8c1525', 'Gift Surprise #3', 'Our Guiding Stars'),
+        caption: 'Our Role Models — Love in its purest form.',
+        tag: 'Gift Surprise #3'
+      },
+      {
+        src: createIllustratedMemorySvg('#fde8e0', '#f7c5b8', '#c92a3e', 'Where Forever Began', 'Year 1 • Two Hearts United'),
+        caption: 'Where our forever began — nineteen years of choosing each other.',
+        tag: 'Gallery Memory #1'
+      },
+      {
+        src: createIllustratedMemorySvg('#fff1d6', '#f5d28c', '#b92b3a', 'Building Our Home', 'Warmth, Laughter & Grace'),
+        caption: 'Turning four walls into the safest, happiest home in the world.',
+        tag: 'Gallery Memory #2'
+      },
+      {
+        src: createIllustratedMemorySvg('#fbe2e8', '#f2b8c6', '#a81c2e', 'Side by Side', 'Through Every Season'),
+        caption: 'Standing hand-in-hand through every sunshine and every storm.',
+        tag: 'Gallery Memory #3'
+      },
+      {
+        src: createIllustratedMemorySvg('#f9ebd2', '#ebd09e', '#c92a3e', 'Endless Laughter', 'Our Favorite Moments'),
+        caption: 'Your smiles still light up every room you walk into together.',
+        tag: 'Gallery Memory #4'
+      },
+      {
+        src: createIllustratedMemorySvg('#fde4dc', '#f2bfb0', '#9e1929', 'Heart of Our Family', 'Mom & Dad'),
+        caption: 'Thank you for teaching us what unconditional love truly means.',
+        tag: 'Gallery Memory #5'
+      },
+      {
+        src: createIllustratedMemorySvg('#fff3da', '#f3cf86', '#c92a3e', '19 Years & Counting', 'A Lifetime Ahead'),
+        caption: 'Cheers to 19 golden years—and a lifetime of beautiful tomorrows!',
+        tag: 'Gallery Memory #6'
+      }
+    ];
+
+    /* EMBEDDED_CONFIG_START */
+    const EMBEDDED_CONFIG = null;
+    /* EMBEDDED_CONFIG_END */
+
+    const STORAGE_KEY = 'mom_dad_19th_anniversary_v3';
+
+    function getDefaultState() {
+      return {
+        locked: false,
+        p1Title: 'Dearest Mom & Dad',
+        p2Headline: 'Happy 19th Anniversary, Mom & Dad!',
+        p3Heading: 'Nineteen Years of Unbreakable Love & Grace',
+        p3Tribute: 'For nineteen remarkable years, you have turned every season of life into a masterpiece of devotion—walking hand-in-hand with unwavering patience, gentle strength, and endless laughter. Thank you for showing us what true, selfless partnership looks like every single day.',
+        wishMessage: 'Happy 19th Wedding Anniversary! Watching the two of you love, support, and stand beside each other through every season of life is the greatest blessing I could ever ask for. You have built a home overflowing with kindness, strength, and warmth. May the years ahead bring you endless health, laughter, and new adventures together.',
+        wishSignature: '— With endless love, Your Yagna ❤️',
+        photos: JSON.parse(JSON.stringify(DEFAULT_PHOTOS))
+      };
+    }
+
+    let appState = getDefaultState();
+
+    function loadInitialState() {
+      if (EMBEDDED_CONFIG && typeof EMBEDDED_CONFIG === 'object') {
+        appState = { ...getDefaultState(), ...EMBEDDED_CONFIG };
+      } else {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            appState = { ...getDefaultState(), ...parsed };
+          }
+        } catch (err) {
+          console.warn('Could not read saved state:', err);
+        }
+      }
+      if (!Array.isArray(appState.photos)) appState.photos = [];
+      for (let i = 0; i < 9; i++) {
+        if (!appState.photos[i] || !appState.photos[i].src) {
+          appState.photos[i] = JSON.parse(JSON.stringify(DEFAULT_PHOTOS[i]));
+        }
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        showToast('Note: Storage full—use Download HTML to save all photos!');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAppState() {
+      document.getElementById('p1CoupleTitle').textContent = appState.p1Title;
+      document.getElementById('p2Headline').textContent = appState.p2Headline;
+      document.getElementById('p3HeadingText').textContent = appState.p3Heading;
+      document.getElementById('p3TributeBody').textContent = appState.p3Tribute;
+      document.getElementById('wishLetterBody').textContent = appState.wishMessage;
+      document.getElementById('wishLetterSignature').textContent = appState.wishSignature;
+
+      const p = appState.photos;
+      for (let i = 0; i < 3; i++) {
+        const imgEl = document.getElementById('burstImg' + (i + 1));
+        const capEl = document.getElementById('burstCap' + (i + 1));
+        if (imgEl && p[i]) imgEl.src = p[i].src;
+        if (capEl && p[i]) capEl.textContent = p[i].caption;
+      }
+
+      const grid = document.getElementById('polaroidGalleryGrid');
+      grid.innerHTML = '';
+      for (let idx = 3; idx < 9; idx++) {
+        const item = p[idx];
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'polaroid-pin-card relative bg-white p-2.5 sm:p-3 pb-5 rounded-xl shadow-lg border border-amber-200/90 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400';
+        card.innerHTML = `
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-3.5 h-7 rounded-sm bg-gradient-to-b from-amber-600 via-amber-500 to-amber-700 border border-amber-800/40 shadow-sm z-10"></div>
+          <div class="w-full aspect-[4/3] rounded-lg overflow-hidden bg-amber-50 border border-amber-100">
+            <img src="${item.src}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <p class="mt-2.5 font-page-4-serif italic text-xs sm:text-sm text-rose-950 line-clamp-2 leading-snug">
+            ${escapeHtml(item.caption)}
+          </p>
+        `;
+        card.addEventListener('click', () => openPolaroidSpotlight(idx, 3, 8));
+        grid.appendChild(card);
+      }
+
+      const creatorBtn = document.getElementById('subtleCreatorBtn');
+      if (appState.locked) {
+        creatorBtn.classList.add('hidden');
+      } else {
+        creatorBtn.classList.remove('hidden');
+      }
+    }
+
+    let currentPage = 1;
+    let isTransitioning = false;
+
+    function updatePageDots(pageNum) {
+      document.querySelectorAll('.page-dot').forEach(dot => {
+        const d = Number(dot.dataset.dot);
+        if (d === pageNum) {
+          dot.className = 'page-dot w-3 h-3 rounded-full bg-rose-600 ring-2 ring-amber-300 transition-all';
+        } else {
+          dot.className = 'page-dot w-2 h-2 rounded-full bg-amber-300 hover:bg-amber-400 transition-all';
+        }
+      });
+    }
+
+    function setActivePageImmediate(pageNum) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('page' + pageNum);
+      if (target) {
+        target.classList.add('active');
+        currentPage = pageNum;
+        updatePageDots(pageNum);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function jumpToPage(targetPage) {
+      if (isTransitioning || targetPage === currentPage) return;
+      if (targetPage === 2 && currentPage === 1) {
+        transitionHeartZoom(2);
+      } else if (targetPage === 3 && currentPage === 2) {
+        transitionSilkCurtain(3);
+      } else if (targetPage === 4 && currentPage === 3) {
+        transitionStarlightFlash(4);
+      } else if (targetPage === 5 && currentPage === 4) {
+        transitionRoseGoldDissolve(5);
+      } else {
+        setActivePageImmediate(targetPage);
+      }
+    }
+
+    function transitionHeartZoom(nextPage) {
+      isTransitioning = true;
+      const svg = document.getElementById('heartZoomSvg');
+      svg.classList.remove('heart-zoom-active');
+      void svg.offsetWidth;
+      svg.classList.add('heart-zoom-active');
+      playSoftChime(523.25);
+      setTimeout(() => setActivePageImmediate(nextPage), 560);
+      setTimeout(() => {
+        svg.classList.remove('heart-zoom-active');
+        isTransitioning = false;
+      }, 1180);
+    }
+
+    function transitionSilkCurtain(nextPage) {
+      isTransitioning = true;
+      const wrap = document.getElementById('silkCurtainWrap');
+      wrap.classList.add('curtain-closed');
+      playSoftChime(587.33);
+      setTimeout(() => {
+        setActivePageImmediate(nextPage);
+        wrap.classList.remove('curtain-closed');
+      }, 680);
+      setTimeout(() => { isTransitioning = false; }, 1350);
+    }
+
+    function transitionStarlightFlash(nextPage) {
+      isTransitioning = true;
+      const flash = document.getElementById('starlightFlash');
+      flash.classList.remove('starlight-active');
+      void flash.offsetWidth;
+      flash.classList.add('starlight-active');
+      playSoftChime(659.25);
+      setTimeout(() => setActivePageImmediate(nextPage), 480);
+      setTimeout(() => {
+        flash.classList.remove('starlight-active');
+        isTransitioning = false;
+      }, 1080);
+    }
+
+    function transitionRoseGoldDissolve(nextPage) {
+      isTransitioning = true;
+      const overlay = document.getElementById('roseGoldDissolve');
+      overlay.classList.remove('rosegold-active');
+      void overlay.offsetWidth;
+      overlay.classList.add('rosegold-active');
+      playSoftChime(783.99);
+      setTimeout(() => setActivePageImmediate(nextPage), 460);
+      setTimeout(() => {
+        overlay.classList.remove('rosegold-active');
+        isTransitioning = false;
+      }, 1080);
+    }
+
+    const noBtn = document.getElementById('noRunawayBtn');
+    const noCryFeedback = document.getElementById('noCryFeedback');
+
+    function dodgeNoButton() {
+      const maxX = Math.min(110, window.innerWidth * 0.24);
+      const maxY = 55;
+      const randX = (Math.random() > 0.5 ? 1 : -1) * (35 + Math.random() * maxX);
+      const randY = (Math.random() > 0.5 ? 1 : -1) * (15 + Math.random() * maxY);
+      noBtn.style.transform = `translate(${randX}px, ${randY}px)`;
+    }
+
+    noBtn.addEventListener('mouseover', dodgeNoButton);
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      dodgeNoButton();
+      noCryFeedback.classList.remove('hidden');
+      noCryFeedback.classList.add('flex', 'cry-bounce');
+      playSoftChime(329.63);
+    });
+
+    document.getElementById('yesSurpriseBtn').addEventListener('click', () => {
+      launchConfettiBurst(90);
+      transitionHeartZoom(2);
+    });
+
+    let giftUnwrapped = false;
+    const giftStage = document.getElementById('giftStage');
+
+    function handleUnwrapGift() {
+      if (giftUnwrapped) return;
+      giftUnwrapped = true;
+      giftStage.classList.remove('gift-wobble');
+      giftStage.classList.add('gift-opened');
+      document.getElementById('giftPromptText').classList.add('hidden');
+      const nextWrap = document.getElementById('p2NextWrap');
+      nextWrap.classList.remove('hidden');
+      nextWrap.classList.add('flex');
+      launchConfettiBurst(150);
+      playVictoryArpeggio();
+    }
+
+    giftStage.addEventListener('click', (e) => {
+      if (giftUnwrapped && e.target.closest('.mini-polaroid-burst')) return;
+      handleUnwrapGift();
+    });
+    giftStage.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleUnwrapGift();
+      }
+    });
+
+    [0, 1, 2].forEach((slotIdx) => {
+      const el = document.getElementById('miniBurst' + (slotIdx + 1));
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!giftUnwrapped) {
+          handleUnwrapGift();
+          return;
+        }
+        openPolaroidSpotlight(slotIdx, 0, 2);
+      });
+    });
+
+    document.getElementById('toPage3Btn').addEventListener('click', () => transitionSilkCurtain(3));
+    document.getElementById('toPage4Btn').addEventListener('click', () => transitionStarlightFlash(4));
+    document.getElementById('toPage5Btn').addEventListener('click', () => transitionRoseGoldDissolve(5));
+
+    let spotlightIdx = 3;
+    let spotlightRangeStart = 3;
+    let spotlightRangeEnd = 8;
+    const polaroidModal = document.getElementById('polaroidModal');
+
+    function openPolaroidSpotlight(idx, rangeStart = 3, rangeEnd = 8) {
+      spotlightRangeStart = rangeStart;
+      spotlightRangeEnd = rangeEnd;
+      const span = rangeEnd - rangeStart + 1;
+      spotlightIdx = rangeStart + (((idx - rangeStart) % span + span) % span);
+      const item = appState.photos[spotlightIdx];
+      document.getElementById('modalPhotoImg').src = item.src;
+      document.getElementById('modalPhotoTag').textContent = item.tag || `Memory #${spotlightIdx + 1}`;
+      document.getElementById('modalPhotoCaption').textContent = item.caption;
+      polaroidModal.classList.remove('hidden');
+      polaroidModal.classList.add('flex');
+      playSoftChime(659.25);
+    }
+
+    document.getElementById('closePolaroidModal').addEventListener('click', () => {
+      polaroidModal.classList.add('hidden');
+      polaroidModal.classList.remove('flex');
+    });
+    polaroidModal.addEventListener('click', (e) => {
+      if (e.target === polaroidModal) {
+        polaroidModal.classList.add('hidden');
+        polaroidModal.classList.remove('flex');
+      }
+    });
+    document.getElementById('prevPhotoBtn').addEventListener('click', () => openPolaroidSpotlight(spotlightIdx - 1, spotlightRangeStart, spotlightRangeEnd));
+    document.getElementById('nextPhotoBtn').addEventListener('click', () => openPolaroidSpotlight(spotlightIdx + 1, spotlightRangeStart, spotlightRangeEnd));
+
+    const teddyStage = document.getElementById('teddyStage');
+    const teddyHugBanner = document.getElementById('teddyHugBanner');
+    let hugTimeout = null;
+
+    function triggerTeddyHug() {
+      teddyStage.classList.add('teddy-hugging');
+      teddyHugBanner.innerHTML = '🧸❤️ <span class="text-rose-800">Sending the biggest, warmest 19th Anniversary hug to Mom &amp; Dad!</span>';
+      launchConfettiBurst(85);
+      playVictoryArpeggio();
+      clearTimeout(hugTimeout);
+      hugTimeout = setTimeout(() => {
+        teddyStage.classList.remove('teddy-hugging');
+      }, 2400);
+    }
+
+    teddyStage.addEventListener('click', triggerTeddyHug);
+    teddyStage.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerTeddyHug();
+      }
+    });
+
+    const bottleStage = document.getElementById('bottleStage');
+    const wishScrollModal = document.getElementById('wishScrollModal');
+
+    function uncorkAndOpenScroll() {
+      bottleStage.classList.add('bottle-uncorked');
+      launchConfettiBurst(120);
+      playVictoryArpeggio();
+      setTimeout(() => {
+        wishScrollModal.classList.remove('hidden');
+        wishScrollModal.classList.add('flex');
+      }, 420);
+    }
+
+    bottleStage.addEventListener('click', uncorkAndOpenScroll);
+    document.getElementById('openScrollBtn').addEventListener('click', uncorkAndOpenScroll);
+    document.getElementById('closeWishModal').addEventListener('click', () => {
+      wishScrollModal.classList.add('hidden');
+      wishScrollModal.classList.remove('flex');
+    });
+    wishScrollModal.addEventListener('click', (e) => {
+      if (e.target === wishScrollModal) {
+        wishScrollModal.classList.add('hidden');
+        wishScrollModal.classList.remove('flex');
+      }
+    });
+
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      giftUnwrapped = false;
+      giftStage.classList.remove('gift-opened');
+      giftStage.classList.add('gift-wobble');
+      document.getElementById('giftPromptText').classList.remove('hidden');
+      document.getElementById('p2NextWrap').classList.add('hidden');
+      document.getElementById('p2NextWrap').classList.remove('flex');
+      bottleStage.classList.remove('bottle-uncorked');
+      noBtn.style.transform = 'translate(0, 0)';
+      noCryFeedback.classList.add('hidden');
+      setActivePageImmediate(1);
+    });
+
+    const ambientCanvas = document.getElementById('ambientCanvas');
+    const actx = ambientCanvas.getContext('2d');
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cctx = confettiCanvas.getContext('2d');
+    let ambientParticles = [];
+
+    function resizeCanvases() {
+      ambientCanvas.width = window.innerWidth;
+      ambientCanvas.height = window.innerHeight;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function initAmbientParticles() {
+      ambientParticles = [];
+      const total = Math.min(85, Math.floor((window.innerWidth * window.innerHeight) / 14000) + 35);
+      for (let i = 0; i < total; i++) {
+        const roll = Math.random();
+        const type = roll < 0.48 ? 'snow' : roll < 0.8 ? 'sparkle' : 'heart';
+        ambientParticles.push({
+          type,
+          x: Math.random() * ambientCanvas.width,
+          y: Math.random() * ambientCanvas.height,
+          size: type === 'heart' ? (6 + Math.random() * 6) : (1.8 + Math.random() * 3.2),
+          speedY: type === 'heart' ? -(0.35 + Math.random() * 0.55) : (0.35 + Math.random() * 0.75),
+          driftX: (Math.random() - 0.5) * 0.45,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.45 + Math.random() * 0.5
+        });
+      }
+    }
+
+    function drawMiniHeart(ctx, x, y, size, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const s = size * 0.5;
+      ctx.moveTo(x, y + s * 0.6);
+      ctx.bezierCurveTo(x - s * 1.4, y - s * 0.5, x - s * 0.7, y - s * 1.4, x, y - s * 0.4);
+      ctx.bezierCurveTo(x + s * 0.7, y - s * 1.4, x + s * 1.4, y - s * 0.5, x, y + s * 0.6);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateAmbient(time) {
+      actx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+      const t = time * 0.002;
+
+      for (const p of ambientParticles) {
+        p.y += p.speedY;
+        p.x += p.driftX + Math.sin(t + p.phase) * 0.25;
+
+        if (p.type === 'heart' && p.y < -20) {
+          p.y = ambientCanvas.height + 20;
+          p.x = Math.random() * ambientCanvas.width;
+        } else if (p.type !== 'heart' && p.y > ambientCanvas.height + 15) {
+          p.y = -15;
+          p.x = Math.random() * ambientCanvas.width;
+        }
+
+        if (p.type === 'snow') {
+          actx.save();
+          actx.globalAlpha = p.alpha * 0.85;
+          actx.fillStyle = '#ffffff';
+          actx.beginPath();
+          actx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          actx.fill();
+          actx.restore();
+        } else if (p.type === 'sparkle') {
+          const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.8 + p.phase));
+          actx.save();
+          actx.globalAlpha = p.alpha * twinkle;
+          actx.fillStyle = '#e5b449';
+          actx.beginPath();
+          actx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          actx.fill();
+          actx.restore();
+        } else {
+          drawMiniHeart(actx, p.x, p.y, p.size * 1.6, '#d9485b', p.alpha * 0.55);
+        }
+      }
+      requestAnimationFrame(animateAmbient);
+    }
+
+    let confettiPieces = [];
+    const CONFETTI_COLORS = ['#d4a441', '#f5d27a', '#c92a3e', '#f28498', '#fffaf0', '#e0536b'];
+
+    function launchConfettiBurst(count = 100, originX = null, originY = null, includeHearts = true) {
+      const cx = originX !== null ? originX : confettiCanvas.width * 0.5;
+      const cy = originY !== null ? originY : confettiCanvas.height * 0.45;
+      const spreadX = originX !== null ? 18 : 80;
+      const spreadY = originY !== null ? 18 : 40;
+
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = (originX !== null ? 2.5 : 4) + Math.random() * (originX !== null ? 7.5 : 11);
+        const isHeart = includeHearts && Math.random() < 0.34;
+        confettiPieces.push({
+          isHeart,
+          x: cx + (Math.random() - 0.5) * spreadX,
+          y: cy + (Math.random() - 0.5) * spreadY,
+          vx: Math.cos(angle) * velocity,
+          vy: Math.sin(angle) * velocity - (isHeart ? 3.8 : 4.2),
+          w: isHeart ? (10 + Math.random() * 8) : (6 + Math.random() * 6),
+          h: 4 + Math.random() * 5,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.2,
+          life: 1.0
+        });
+      }
+    }
+
+    function animateConfetti() {
+      cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      for (let i = confettiPieces.length - 1; i >= 0; i--) {
+        const c = confettiPieces[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += c.isHeart ? 0.11 : 0.23;
+        c.vx *= 0.985;
+        c.rot += c.rotSpeed;
+        c.life -= c.isHeart ? 0.011 : 0.009;
+
+        if (c.life <= 0 || c.y > confettiCanvas.height + 30) {
+          confettiPieces.splice(i, 1);
+          continue;
+        }
+
+        if (c.isHeart) {
+          drawMiniHeart(cctx, c.x, c.y, c.w, c.color, Math.max(0, c.life));
+        } else {
+          cctx.save();
+          cctx.globalAlpha = Math.max(0, c.life);
+          cctx.translate(c.x, c.y);
+          cctx.rotate(c.rot);
+          cctx.fillStyle = c.color;
+          cctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          cctx.restore();
+        }
+      }
+      requestAnimationFrame(animateConfetti);
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('#creatorModal')) return;
+      launchConfettiBurst(24, e.clientX, e.clientY, true);
+    });
+
+    let audioCtx = null;
+    let musicPlaying = false;
+    let melodyTimer = null;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSoftChime(freq = 523.25) {
+      if (!musicPlaying) return;
+      ensureAudioCtx();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.09, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.25);
+    }
+
+    function playVictoryArpeggio() {
+      if (!musicPlaying) return;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, idx) => {
+        setTimeout(() => playSoftChime(n), idx * 110);
+      });
+    }
+
+    const MELODY_SEQUENCE = [
+      523.25, 659.25, 783.99, 659.25,
+      587.33, 698.46, 880.00, 698.46,
+      523.25, 659.25, 783.99, 1046.5,
+      987.77, 783.99, 659.25, 587.33
+    ];
+    let melodyStep = 0;
+
+    function toggleMusicBox() {
+      musicPlaying = !musicPlaying;
+      const label = document.getElementById('musicLabel');
+      const icon = document.getElementById('musicIcon');
+      if (musicPlaying) {
+        ensureAudioCtx();
+        label.textContent = 'Melody On';
+        icon.textContent = '🎶';
+        playSoftChime(MELODY_SEQUENCE[melodyStep % MELODY_SEQUENCE.length]);
+        melodyStep++;
+        melodyTimer = setInterval(() => {
+          playSoftChime(MELODY_SEQUENCE[melodyStep % MELODY_SEQUENCE.length]);
+          melodyStep++;
+        }, 680);
+      } else {
+        label.textContent = 'Play Melody';
+        icon.textContent = '🎵';
+        clearInterval(melodyTimer);
+      }
+    }
+
+    document.getElementById('musicToggleBtn').addEventListener('click', toggleMusicBox);
+
+    const creatorModal = document.getElementById('creatorModal');
+    let draftPhotos = [];
+
+    function openCreatorMode() {
+      document.getElementById('lockParentsCheckbox').checked = Boolean(appState.locked);
+      document.getElementById('editP1Title').value = appState.p1Title;
+      document.getElementById('editP2Headline').value = appState.p2Headline;
+      document.getElementById('editP3Heading').value = appState.p3Heading;
+      document.getElementById('editP3Tribute').value = appState.p3Tribute;
+      document.getElementById('editWishMessage').value = appState.wishMessage;
+      document.getElementById('editWishSignature').value = appState.wishSignature;
+
+      draftPhotos = JSON.parse(JSON.stringify(appState.photos));
+      renderCreatorPhotoSlots();
+
+      creatorModal.classList.remove('hidden');
+      creatorModal.classList.add('flex');
+    }
+
+    function closeCreatorMode() {
+      creatorModal.classList.add('hidden');
+      creatorModal.classList.remove('flex');
+    }
+
+    function createCreatorSlotCard(idx, labelText) {
+      const item = draftPhotos[idx] || DEFAULT_PHOTOS[idx];
+      const slot = document.createElement('div');
+      slot.className = 'p-2.5 rounded-xl bg-white border border-stone-200 flex gap-2.5 items-center shadow-2xs';
+      slot.innerHTML = `
+        <img src="${item.src}" alt="${labelText}" class="w-14 h-14 rounded-lg object-cover border border-amber-300 shrink-0" />
+        <div class="flex-1 min-w-0 space-y-1">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[11px] font-bold text-rose-900 truncate">${labelText}</span>
+            <label class="text-[11px] font-bold text-amber-800 hover:underline cursor-pointer shrink-0">
+              Upload
+              <input type="file" accept="image/*" data-slot="${idx}" class="slot-file-input hidden" />
+            </label>
+          </div>
+          <input type="text" data-caption-slot="${idx}" value="${escapeHtml(item.caption)}" placeholder="Caption..." class="slot-caption-input w-full px-2 py-1 text-xs rounded-lg border border-stone-300 bg-stone-50 focus:bg-white" />
+        </div>
+      `;
+      return slot;
+    }
+
+    function renderCreatorPhotoSlots() {
+      const giftContainer = document.getElementById('creatorGiftSlots');
+      const galleryContainer = document.getElementById('creatorGallerySlots');
+      giftContainer.innerHTML = '';
+      galleryContainer.innerHTML = '';
+
+      for (let i = 0; i < 3; i++) {
+        giftContainer.appendChild(createCreatorSlotCard(i, `Gift Photo #${i + 1}`));
+      }
+      for (let i = 3; i < 9; i++) {
+        galleryContainer.appendChild(createCreatorSlotCard(i, `Gallery #${i - 2} (Slot ${i + 1})`));
+      }
+
+      document.querySelectorAll('.slot-file-input').forEach(input => {
+        input.addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          const idx = Number(e.target.dataset.slot);
+          if (!file) return;
+          const compressed = await compressImageFile(file);
+          draftPhotos[idx] = { ...draftPhotos[idx], src: compressed };
+          renderCreatorPhotoSlots();
+        });
+      });
+
+      document.querySelectorAll('.slot-caption-input').forEach(input => {
+        input.addEventListener('input', (e) => {
+          const idx = Number(e.target.dataset.captionSlot);
+          draftPhotos[idx].caption = e.target.value;
+        });
+      });
+    }
+
+    function compressImageFile(file, maxDim = 900, quality = 0.82) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('batchPhotoInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []).slice(0, 9);
+      if (!files.length) return;
+      for (let i = 0; i < files.length; i++) {
+        const compressed = await compressImageFile(files[i]);
+        draftPhotos[i] = { ...draftPhotos[i], src: compressed };
+      }
+      renderCreatorPhotoSlots();
+      showToast(`Loaded ${files.length} photo(s) across slots 1–${files.length}!`);
+    });
+
+    function collectCreatorFormIntoState(forceLock = null) {
+      appState.locked = forceLock !== null ? forceLock : document.getElementById('lockParentsCheckbox').checked;
+      appState.p1Title = document.getElementById('editP1Title').value.trim() || getDefaultState().p1Title;
+      appState.p2Headline = document.getElementById('editP2Headline').value.trim() || getDefaultState().p2Headline;
+      appState.p3Heading = document.getElementById('editP3Heading').value.trim() || getDefaultState().p3Heading;
+      appState.p3Tribute = document.getElementById('editP3Tribute').value.trim() || getDefaultState().p3Tribute;
+      appState.wishMessage = document.getElementById('editWishMessage').value.trim() || getDefaultState().wishMessage;
+      appState.wishSignature = document.getElementById('editWishSignature').value.trim() || getDefaultState().wishSignature;
+      appState.photos = draftPhotos;
+      persistState();
+      renderAppState();
+    }
+
+    document.getElementById('saveCreatorBtn').addEventListener('click', () => {
+      collectCreatorFormIntoState();
+      closeCreatorMode();
+      showToast('Changes saved!');
+    });
+
+    document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
+      appState = getDefaultState();
+      persistState();
+      renderAppState();
+      openCreatorMode();
+      showToast('Reset to original defaults.');
+    });
+
+    document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
+      collectCreatorFormIntoState(true);
+      const serialized = JSON.stringify(appState);
+      const rawDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const bakedDoc = rawDoc.replace(
+        /\/\* EMBEDDED_CONFIG_START \*\/[\s\S]*?\/\* EMBEDDED_CONFIG_END \*\//,
+        `/* EMBEDDED_CONFIG_START */\n    const EMBEDDED_CONFIG = ${serialized};\n    /* EMBEDDED_CONFIG_END */`
+      );
+      const blob = new Blob([bakedDoc], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Happy_19th_Anniversary_Mom_and_Dad.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      closeCreatorMode();
+      showToast('Downloaded locked file ready to share with Mom & Dad! ❤️');
+    });
+
+    let badgeTapCount = 0;
+    let badgeTapTimer = null;
+    document.getElementById('secretBadgeBtn').addEventListener('click', () => {
+      badgeTapCount++;
+      clearTimeout(badgeTapTimer);
+      if (badgeTapCount >= 3) {
+        badgeTapCount = 0;
+        openCreatorMode();
+      } else {
+        badgeTapTimer = setTimeout(() => { badgeTapCount = 0; }, 750);
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.shiftKey && (e.key === 'E' || e.key === 'e')) {
+        if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        openCreatorMode();
+      }
+    });
+
+    document.getElementById('subtleCreatorBtn').addEventListener('click', openCreatorMode);
+    document.getElementById('closeCreatorModal').addEventListener('click', closeCreatorMode);
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    window.addEventListener('resize', resizeCanvases);
+    window.onload = function () {
+      loadInitialState();
+      renderAppState();
+      resizeCanvases();
+      initAmbientParticles();
+      requestAnimationFrame(animateAmbient);
+      requestAnimationFrame(animateConfetti);
+    };
+  </script>
+</body>
+</html>
